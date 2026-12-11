@@ -1,11 +1,10 @@
+import { isValidEmail, isValidPassword, checkCredentials } from './auth';
+
 const form = document.querySelector<HTMLFormElement>('form')!;
 const email = document.querySelector<HTMLInputElement>('#email')!;
 const password = document.querySelector<HTMLInputElement>('#password')!;
 const remember = document.querySelector<HTMLInputElement>('#remember')!;
 const message = document.querySelector<HTMLParagraphElement>('#message')!;
-
-const correctEmail = 'test@mail.com';
-const correctPassword = '123456';
 
 const savedEmail = localStorage.getItem('email');
 const savedPassword = localStorage.getItem('password');
@@ -24,17 +23,17 @@ const showMessage = (text: string, type: 'success' | 'error') => {
 function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
 
-    if (email.value.trim() === '' || !email.validity.valid) {
+    if (!isValidEmail(email.value, email.validity.valid)) {
         showMessage('Введите корректную электронную почту', 'error');
         return;
     }
 
-    if (password.value.length < 6) {
+    if (!isValidPassword(password.value)) {
         showMessage('Пароль должен содержать минимум 6 символов', 'error');
         return;
     }
 
-    if (email.value === correctEmail && password.value === correctPassword) {
+    if (checkCredentials(email.value, password.value)) {
         showMessage("You're the real hero.", 'success');
 
         if (remember.checked) {
