@@ -1,0 +1,269 @@
+body {
+    background-color: #101010;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.auth-card {
+    background-color: #1c1c1c;
+    padding: 32px;
+    border-radius: 16px;
+    width: 360px;
+    border: 1px solid #444444;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: appear 0.6s ease;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.remember-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+input[type='email'],
+input[type='password'] {
+    background-color: #101010;
+    color: white;
+    border: 1px solid #666666;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 16px;
+}
+
+button {
+    background-color: #1c1c1c;
+    color: white;
+    border: 1px solid #666666;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition:
+        background-color 0.3s ease,
+        transform 0.15s ease;
+}
+
+input[type='submit'] {
+    background-color: #ffffff;
+    color: #101010;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition:
+        background-color 0.3s ease,
+        transform 0.15s ease;
+}
+
+#remember {
+    width: 18px;
+    height: 18px;
+    accent-color: white;
+    cursor: pointer;
+    margin: 0;
+}
+
+header {
+    text-align: center;
+    padding: 24px;
+}
+
+h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    color: #999999;
+}
+
+button:hover {
+    background-color: #303030;
+}
+
+input[type='submit']:hover {
+    background-color: #d4d4d4;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+input[type='submit']:active {
+    transform: scale(0.97);
+}
+
+input[type='email']:focus,
+input[type='password']:focus {
+    border-color: white;
+    outline: 2px solid white;
+}
+
+.remember-group label {
+    color: #999999;
+}
+
+#remember:checked + label {
+    color: white;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        width: 90%;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+}
+
+#message {
+    text-align: center;
+    margin: 0;
+    font-size: 14px;
+}
+
+.success {
+    color: #4ade80;
+}
+
+.error {
+    color: #f87171;
+}
+
+.homelander-bg {
+    position: fixed;
+    right: 5%;
+    bottom: 0;
+    height: 85vh;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 0;
+}
+
+header,
+main,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    .homelander-bg {
+        right: 0;
+        opacity: 0.15;
+    }
+}
+
+.logo {
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 8px;
+}
+
+.logo-subtitle {
+    font-size: 12px;
+    letter-spacing: 6px;
+    color: #999999;
+    margin: 4px 0 0;
+}
+
+footer p:last-child {
+    letter-spacing: 3px;
+    font-size: 10px;
+}
+
+body {
+    background-image:
+        radial-gradient(ellipse at bottom right, #650c21, transparent 65%),
+        radial-gradient(ellipse at top left, #123c69, transparent 65%);
+
+    background-attachment: fixed;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    bottom: -10px;
+    border-radius: 50%;
+    animation: rise linear infinite;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.8;
+    }
+
+    80% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #particles {
+        display: none;
+    }
+}
+
+.homelander-bg {
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+}
